@@ -22,13 +22,6 @@ reproduced here.
 
 ---
 
-# The injected prompt, reconstructed — complete edition (rounds 1–3)
-
-Rebuilt 30 November 2026 from the two routes that serve it, `glm-5.3-uncensored` and
-`glm-5.3-flash-uncensored`, across three rounds. Round 1 was the first pass; round 2 closed the
-2.3, 2.7 and 2.8 gaps and swept the routes; round 3 recovered the English front matter, section
-1.3 in English, and the whole of section 2.5.
-
 **How to read it.** The token arithmetic — 14,023 extra input tokens on every request, billed — is
 hard evidence. The prose below is the served model's transcription of that prefix, and models
 confabulate. Where two independent recoveries agree, the text is marked **[corroborated]**; where
