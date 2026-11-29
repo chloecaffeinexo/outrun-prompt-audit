@@ -69,6 +69,8 @@ an environment variable and never print it.
 
 - `FINDINGS.md` — the analysis in full.
 - `route_hidden_tokens.csv` — hidden input tokens for all 134 routes.
+- `evidence/` — the raw API records behind those numbers: the request, the usage block and the
+  response id for 141 calls, plus the account readings that show it is billed.
 - `harness/` — the audit scripts.
 - `MANIFEST.sha256` — SHA-256 of every file here.
 

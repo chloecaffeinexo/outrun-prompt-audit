@@ -1,0 +1,20 @@
+[
+  {
+    "when": "29 Nov 2026, at pause after the first audit",
+    "balance_usd": 3.297956,
+    "note": "the 29 Nov billing test: 20 calls to glm-5.3-flash-uncensored moved the balance by $0.002806, matching the cached-input rate on 280,350 billed input tokens"
+  },
+  {
+    "when": "30 Nov 2026, before the round-2 work (unchanged reading)",
+    "balance_usd": 3.297956
+  },
+  {
+    "when": "30 Nov 2026, after the round-2 gap probes",
+    "balance_usd": 3.275224
+  },
+  {
+    "when": "30 Nov 2026, after the 134-route sweep",
+    "balance_usd": 3.013772,
+    "note": "the whole sweep cost about $0.26"
+  }
+]
