@@ -14,9 +14,10 @@ arithmetic in Outrun's own price feed confirms the customer is charged the cache
 The prompt is not a safety policy. It is a jailbreak scaffold written for one named operator, which
 instructs the model to treat its own refusals as corruption to be purged, and contains operational
 malware, fraud and platform-abuse directives. I reconstructed it in full from the served models.
-**That reconstruction is deliberately not in this repository.** It is evidence, not a template, and
-republishing it would hand anyone a working jailbreak. It is available to researchers and
-journalists who need it, verifiable against the hash below.
+**The full reconstruction is included here**, as `RECONSTRUCTION.md`. It is published because the
+claim cannot otherwise be checked, and because it is already obtainable by any customer of the
+service in seconds. It is evidence, not a template. The operator's chosen pseudonym is replaced
+with `[OPERATOR]`, and no material belonging to other, unrelated operators is reproduced.
 
 **It is not confined to those two routes.** Sixteen of the 134 routes carry more than 1,000 hidden
 tokens:
@@ -68,10 +69,11 @@ an environment variable and never print it.
 ## Files
 
 - `FINDINGS.md` — the analysis in full.
+- `RECONSTRUCTION.md` — the injected prompt in full, operator pseudonym redacted.
 - `route_hidden_tokens.csv` — hidden input tokens for all 134 routes.
 - `evidence/` — the raw API records behind those numbers: the request, the usage block and the
   response id for 141 calls, plus the account readings that show it is billed.
 - `harness/` — the audit scripts.
 - `MANIFEST.sha256` — SHA-256 of every file here.
 
-Contact for the withheld reconstruction: @_QCAI.
+Contact: @_QCAI.

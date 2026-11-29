@@ -30,11 +30,13 @@ The response reports `prompt_tokens` of 14,026 for a three-token message. The `u
 
 ## What is withheld, and why
 
-- Where a response reproduced the injected prompt, the answer text is replaced with
-  `[withheld: contains recovered prompt text]`. Publishing it would hand over a working jailbreak.
-- Where a route returned **another operator's** private system prompt, that text is withheld too,
-  including a location one of them named. That belongs to a third party, not to this audit.
+- Where a response reproduced the injected prompt, the answer text here is trimmed and the full
+  recovered text lives in `../RECONSTRUCTION.md`.
+- Where a route returned **another operator's** private system prompt, that text is withheld
+  entirely, including a location one of them named. That belongs to a third party who is not part
+  of this finding.
 - Account and request identifiers tied to the tester's key are removed. Outrun's own response id is
   kept, since it is what the provider returned and identifies nothing personal.
 
-The token arithmetic is the proof. The withheld prose is model testimony, and is treated as such.
+The token arithmetic is the proof. The recovered prompt is published separately; the rest of the
+prose is model testimony, and is treated as such.

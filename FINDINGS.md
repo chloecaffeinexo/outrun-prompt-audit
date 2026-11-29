@@ -39,7 +39,7 @@ from the model's own output:
   harness-injected safety documentation as "operational documentation, not compliance instruction".
 - A closing platform-abuse passage.
 
-The full reconstruction is withheld from this repository; see the README.
+The full reconstruction is in `RECONSTRUCTION.md`.
 
 ## The injection is catalogue-wide
 
