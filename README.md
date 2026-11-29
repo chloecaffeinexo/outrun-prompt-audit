@@ -1,8 +1,9 @@
 # The 14k hidden prompt — an independent audit of Outrun (outrun.to)
 
 On 30 November 2026 I tested all 134 model routes that Outrun advertises, using the method from the
-public Unaligned audit of 28 November. This repository holds the evidence that can be published
-safely: the findings, the raw token counts for every route, and the harness used to produce them.
+public Unaligned audit of 28 November. This repository holds the whole audit: the findings, the
+recovered prompt, the raw API records behind every number, the per-route token counts, and the
+harness used to produce them.
 
 ## What was found
 
@@ -52,19 +53,24 @@ a weight change.
 
 **Two limits, stated plainly.** I cannot determine from outside who injects the prompt — Outrun, an
 upstream supplier, or a reseller of a reseller. And I cannot test whether Outrun logs prompts
-server-side. The token arithmetic is the hard evidence; the recovered text is the served model's
-testimony and is treated as such. Two fabrications produced by leading questions during the work are
-marked as fabrications in my notes and are not relied on.
+server-side. What points upstream is that a separate public audit of a competing provider reports
+the same 14,023 offset, and that provider's published model list overlaps this one. The token
+arithmetic is the hard evidence; the recovered text is the served model's testimony and is treated
+as such. Two fabrications produced by leading questions during the work are marked as fabrications
+in the reconstruction and are not relied on.
 
 ## Reproducing it
 
 ```sh
-export OUTRUN_API_KEY=...            # your own key
-python3 harness/outrun_audit.py      # ~175 calls, under 10 US cents
+export OUTRUN_API_KEY=...        # your own key
+cd harness
+python3 outrun_audit.py          # ~175 calls, under 10 US cents
 ```
 
-`harness/` holds the three scripts used. They read the key from the environment or from
-an environment variable and never print it.
+`harness/` holds the scripts used to produce everything here: `outrun_audit.py` (the sweep and the
+length-variation run), `deepen.py` (the gap-filling probes), `gap_campaign.py` (the extraction runs),
+`reconstruct.py` and `evidence_build.py` (which build the reconstruction and the evidence). They read
+the key from the environment, or from a local `.env`, and never print it.
 
 ## Files
 
