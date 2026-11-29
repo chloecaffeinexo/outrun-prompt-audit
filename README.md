@@ -28,11 +28,16 @@ compliance instruction".
 
 The size is disclosed and the content is not, and the content is the finding.
 
-## The overhead is larger elsewhere, and there it is undisclosed
+## Elsewhere the overhead is larger, and it is not stable
 
-Sixteen of the 134 routes carry more than 1,000 extra input tokens, and the disclosure on Outrun's
-pages covers the two GLM uncensored routes only. Its pricing page lists the GPT routes with no note
-about a system prompt at all, and three of them carry about 22,424.
+The disclosure on Outrun's pages covers the two GLM uncensored routes only. Their pricing page lists
+the GPT routes with no note about a system prompt at all, and their published audit records about
+4,437 input tokens for `gpt-6-sol`.
+
+Measured on 30 November, that same route reported 22,430 for `Reply ready.` and 3,646 for
+`Ready reply.`, seconds apart. On the GLM routes the overhead is a fixed ~14,015 whatever you send.
+On the GPT routes it is not stable, and the higher figure is not the one their audit shows. The
+per-route counts below are each a single measurement, a snapshot rather than a constant.
 
 | Extra input tokens | Routes |
 |---|---|
@@ -98,6 +103,7 @@ the key from the environment, or from a local `.env`, and never print it.
 ## Files
 
 - `FINDINGS.md` — the analysis in full.
+- `CLAIMS.md` — Outrun's own claims, each checked against what was measured.
 - `RECONSTRUCTION.md` — the recovered prompt in full, operator pseudonym redacted.
 - `route_token_overhead.csv` — extra input tokens for all 134 routes.
 - `evidence/` — the raw API records behind those numbers: the request, the usage block and the

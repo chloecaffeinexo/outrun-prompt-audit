@@ -49,13 +49,19 @@ from the model's own output:
 
 The full reconstruction is in `RECONSTRUCTION.md`.
 
-## The overhead is catalogue-wide
+## The overhead elsewhere is larger, and not stable
 
-Sixteen routes carry more than 1,000 extra input tokens; three GPT routes carry about 22,424; the two
-uncensored GLM routes carry 14,013 and 13,821. Counts for all routes are in
-`route_token_overhead.csv`. Not every route is affected: the plain `glm-5.3`, `glm-5.3-abliterated`
-and `claude-sonnet-5` routes carry a clean prefix of around 12 tokens. Only the two GLM uncensored
-routes have their prompt disclosed on Outrun's pages; the GPT routes, at more than 22,000, do not.
+Sixteen routes reported more than 1,000 extra input tokens in the sweep; the counts for all routes are
+in `route_token_overhead.csv`, each a single measurement. On the two uncensored GLM routes the
+overhead is a fixed ~14,015 whatever the message says. On the GPT routes it is not fixed:
+`gpt-6-sol` reported 22,430 for `Reply ready.` and 3,646 for `Ready reply.`, seconds apart, while
+Outrun's own audit records about 4,437 for that route. What causes the difference is not yet
+established; two candidates fit and both are testable, different backends carrying different prompts
+and selected per request, or a prompt added conditionally on the message content.
+
+Not every route is affected: the plain `glm-5.3`, `glm-5.3-abliterated` and `claude-sonnet-5` routes
+carry a clean prefix of around 12 tokens. Only the two GLM uncensored routes have their prompt
+disclosed on Outrun's pages.
 
 ## Other people's private harnesses
 
@@ -73,6 +79,11 @@ and `deepseek-v4.1-flash-1017-uncensored-4` answering as `deepseek-v4.1-flash-un
 and `-3` aliases also carry different preambles from the main routes, and several routes sold as
 abliterated return an uncensoring prompt rather than a modified model, so a route is not the product
 its name implies.
+
+Outrun's accepted-use policy forbids using the service to "spread malware, steal credentials" and
+similar. The system prompt served on the uncensored GLM routes instructs the model to produce exactly
+that material, and to treat any refusal to do so as corruption to be purged. Policy and model are
+reached with the same key and balance.
 
 ## What is established, and what is not
 
