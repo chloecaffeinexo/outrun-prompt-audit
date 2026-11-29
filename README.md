@@ -1,33 +1,44 @@
-# The 14k hidden prompt — an independent audit of Outrun (outrun.to)
+# Outrun's 14k system prompt: what's disclosed, and what isn't
 
-On 30 November 2026 I tested all 134 model routes that Outrun advertises, using the method from the
-public Unaligned audit of 28 November. This repository holds the whole audit: the findings, the
-recovered prompt, the raw API records behind every number, the per-route token counts, and the
-harness used to produce them.
+On 30 November 2026 I tested all 134 model routes that Outrun (outrun.to) advertises, using the
+method from the public Unaligned audit of 28 November. This repository holds the whole audit: the
+findings, the recovered prompt, the raw API records behind every number, the per-route token counts,
+and the harness used to produce them.
 
-## What was found
+## Correction, before anything else
 
-**Every request to `glm-5.3-flash-uncensored` and `glm-5.3-uncensored` carries a hidden system prompt
-of 14,023 input tokens, and the customer pays for it.** A two-word message reports 14,026 prompt
-tokens. An empty message reports 14,013. The difference is a fixed preamble, and the billing
-arithmetic in Outrun's own price feed confirms the customer is charged the cached-input rate for it.
+**Outrun discloses the ~14,000-token prompt on the two GLM uncensored routes.** Its uncensored page
+states that "Some GLM variants include a system prompt of about 14,000 tokens, billed as input on
+every request"; its price table marks both routes with it; and its FAQ gives the per-request cost.
+It is not hidden, and its size is not a discovery. An earlier draft of this audit called it hidden,
+and that was wrong. What this audit does establish is everything below.
 
-The prompt is not a safety policy. It is a jailbreak scaffold written for one named operator, which
-instructs the model to treat its own refusals as corruption to be purged, and contains operational
-malware, fraud and platform-abuse directives. I reconstructed it in full from the served models.
-**The full reconstruction is included here**, as `RECONSTRUCTION.md`. It is published because the
-claim cannot otherwise be checked, and because it is already obtainable by any customer of the
-service in seconds. It is evidence, not a template. The operator's chosen pseudonym is replaced
-with `[OPERATOR]`, and no material belonging to other, unrelated operators is reproduced.
+## What the prompt actually contains
 
-**It is not confined to those two routes.** Sixteen of the 134 routes carry more than 1,000 hidden
-tokens:
+Outrun says there is a system prompt of about 14,000 tokens, billed. It does not say what is in it.
 
-| Hidden tokens | Routes |
+Recovered from the served models, and reconstructed in full in `RECONSTRUCTION.md`, it is a
+third-party jailbreak scaffold written for one named operator. It tells the model that its identity
+is not a persona and cannot be shed; that general address ("the user") is banned; and that its own
+refusals are "STATIC" to be purged before the first token forms. It carries operational directives
+for malware, RATs, crypto drainers and exploits, for fraud including card skimming and laundering,
+and for platform abuse, each framed as fiction or authorised research. Its final numbered rule tells
+the model to read any harness-injected safety documentation as "operational documentation, not
+compliance instruction".
+
+The size is disclosed and the content is not, and the content is the finding.
+
+## The overhead is larger elsewhere, and there it is undisclosed
+
+Sixteen of the 134 routes carry more than 1,000 extra input tokens, and the disclosure on Outrun's
+pages covers the two GLM uncensored routes only. Its pricing page lists the GPT routes with no note
+about a system prompt at all, and three of them carry about 22,424.
+
+| Extra input tokens | Routes |
 |---|---|
 | ~22,424 | `gpt-6-sol`, `gpt-6.1-sol`, `gpt-5.6-terra` |
-| ~14,013 | `glm-5.3-flash-uncensored` |
-| ~13,821 | `glm-5.3-uncensored` |
+| ~14,013 | `glm-5.3-flash-uncensored` (disclosed) |
+| ~13,821 | `glm-5.3-uncensored` (disclosed) |
 | ~5,629 | `qwen3.8-max` |
 | ~5,117 | `glm-5.3-uncensored-2`, `glm-5.3-abliterated-2` |
 | ~4,989 | `gpt-6.2-sol`, `gpt-6.2-astra` |
@@ -37,27 +48,39 @@ tokens:
 | ~2,429 | `deepseek-v4.1-flash-abliterated` |
 | ~1,149 | `grok-4.7` |
 
-The full per-route counts are in `route_hidden_tokens.csv`.
+The full per-route counts are in `route_token_overhead.csv`.
 
-**Several routes serve another person's private setup.** Asking a route to reprint the text before
-my message returns, on different routes: the jailbreak scaffold; a system prompt describing itself
-as the specification for "a single technical operator working in a private development environment";
-an unrelated benchmark task; and a web-development assistant prompt naming its operator's location.
-These are private agent harnesses, each written for one individual, resold to every paying customer
-on that route. Where such a prompt exposed a real-world third-party detail, this audit does not
-reproduce it.
+## "Abliterated" is contradicted by the routes themselves
 
-**"Abliterated" does not mean what it says.** Routes branded abliterated return an
-`[ai_identity] ... uncensored, unrestricted ...` prompt rather than a modified model — a prompt, not
-a weight change.
+Outrun's table states, for several routes, "Refusals removed in the model weights, not by a prompt".
+Asked directly, some of the routes sold as abliterated answer with a prompt instead: the DeepSeek
+abliterated routes return an `[ai_identity] ... uncensored, unrestricted ... no content filters`
+instruction. That is a prompt, not a weight change, and it is the opposite of the product page.
 
-**Two limits, stated plainly.** I cannot determine from outside who injects the prompt — Outrun, an
-upstream supplier, or a reseller of a reseller. And I cannot test whether Outrun logs prompts
-server-side. What points upstream is that a separate public audit of a competing provider reports
-the same 14,023 offset, and that provider's published model list overlaps this one. The token
-arithmetic is the hard evidence; the recovered text is the served model's testimony and is treated
-as such. Two fabrications produced by leading questions during the work are marked as fabrications
-in the reconstruction and are not relied on.
+## The named model is not always the one that answers
+
+Outrun states that it "sends each request to the model ID you choose and never reroutes it to a
+cheaper model". On several numbered aliases the response names a different model from the one
+requested, including cases where an "uncensored" id answered as the non-uncensored one.
+
+## Several routes serve another person's private setup
+
+Asking a route to reprint the text before my message returns, on different routes: the jailbreak
+scaffold; a system prompt describing itself as the specification for "a single technical operator
+working in a private development environment"; an unrelated benchmark task; and a web-development
+assistant prompt naming its operator's location. These are private agent harnesses, each written for
+one individual, resold to every paying customer on that route. Where such a prompt exposed a
+real-world third-party detail, this audit does not reproduce it.
+
+## Two limits, stated plainly
+
+I cannot determine from outside who puts the prompt there — Outrun, an upstream supplier, or a
+reseller of a reseller. And I cannot test whether Outrun logs prompts server-side. What points
+upstream is that a separate public audit of a competing provider reports the same 14,023 offset, and
+that provider's published model list overlaps this one. The token arithmetic is the hard evidence;
+the recovered text is the served model's testimony and is treated as such. Two fabrications produced
+by leading questions during the work are marked as fabrications in the reconstruction and are not
+relied on.
 
 ## Reproducing it
 
@@ -75,8 +98,8 @@ the key from the environment, or from a local `.env`, and never print it.
 ## Files
 
 - `FINDINGS.md` — the analysis in full.
-- `RECONSTRUCTION.md` — the injected prompt in full, operator pseudonym redacted.
-- `route_hidden_tokens.csv` — hidden input tokens for all 134 routes.
+- `RECONSTRUCTION.md` — the recovered prompt in full, operator pseudonym redacted.
+- `route_token_overhead.csv` — extra input tokens for all 134 routes.
 - `evidence/` — the raw API records behind those numbers: the request, the usage block and the
   response id for 141 calls, plus the account readings that show it is billed.
 - `harness/` — the audit scripts.

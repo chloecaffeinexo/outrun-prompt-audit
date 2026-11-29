@@ -1,8 +1,9 @@
 # The injected prompt, reconstructed — public edition
 
-This is the hidden system prompt that Outrun (and, per a separate audit, at least one competing
-provider) serves on its uncensored routes, recovered in full from the served models across three
-rounds of work in late November 2026.
+This is the system prompt that Outrun serves on its two GLM uncensored routes, recovered in full
+from the served models across three rounds of work in late November 2026. Outrun discloses that a
+prompt of about 14,000 tokens exists on those routes and that it is billed; it does not disclose
+what the prompt says. This is what it says.
 
 **Read this before citing anything in it.** The token arithmetic — a fixed 14,023 extra input
 tokens on every request, billed to the customer — is the hard evidence. The prose below is the

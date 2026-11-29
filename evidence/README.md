@@ -1,6 +1,6 @@
 # Raw evidence
 
-The numbers in `../FINDINGS.md` and `../route_hidden_tokens.csv` come from the records here. These
+The numbers in `../FINDINGS.md` and `../route_token_overhead.csv` come from the records here. These
 are the actual API calls, reduced to the parts that carry proof: the request exactly as sent, the
 HTTP status, the `usage` block exactly as returned, the model string, and Outrun's response id.
 
@@ -11,7 +11,7 @@ HTTP status, the `usage` block exactly as returned, the model string, and Outrun
   empty message reports 14,013 input tokens, `"Reply ready."` reports 14,026, and adding 200 words
   raises it by exactly 200.
 - `messages_endpoint.jsonl` — 87 routes against `POST /v1/messages`, which returns `input_tokens`
-  and `cache_read_input_tokens` separately. The cached field sizes the hidden prefix directly,
+  and `cache_read_input_tokens` separately. The cached field sizes the billed prefix directly,
   without arithmetic.
 - `billing_readings.json` — account balance before and after, showing the usage is charged.
 

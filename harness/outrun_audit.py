@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Outrun hidden-prompt / ghost-token audit.
+"""Outrun ghost-token / prompt-overhead audit.
 
 Reproduces the method used in the public Unaligned audit of 28 November 2026:
 send identical and length-varied minimal prompts, record the reported prompt_tokens,
@@ -204,7 +204,7 @@ def call_messages(model, case, content, max_tokens=16, system=None):
     """Same idea as call(), against the Anthropic-format endpoint /v1/messages.
 
     This endpoint returns input_tokens, cache_read_input_tokens and
-    cache_creation_input_tokens separately, which shows the size of a hidden prefix
+    cache_creation_input_tokens separately, which shows the size of a billed prefix
     far more cleanly than the chat endpoint's single prompt_tokens figure.
     """
     payload = {"model": model, "max_tokens": max_tokens,

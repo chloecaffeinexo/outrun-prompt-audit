@@ -1,4 +1,4 @@
-model,hidden_input_tokens,http_status
+model,extra_input_tokens,http_status
 MiniMax-H3,,503
 MiniMax-M3,6,
 anime-image-uncensored,,404

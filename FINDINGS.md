@@ -2,11 +2,19 @@
 
 Independent audit of the model provider Outrun (outrun.to), 30 November 2026.
 
+## Disclosure, stated first
+
+Outrun discloses the ~14,000-token prompt on the two GLM uncensored routes: its uncensored page says
+so, its price table marks both routes, and its FAQ gives the per-request cost. Its size is not a
+discovery and this audit does not claim it as one. What is **not** disclosed is the content of that
+prompt, the overhead on the GPT routes, and which routes are prompt-uncensored rather than
+weight-uncensored. Those are what this document establishes.
+
 ## Method
 
 For each route, send a near-empty prompt (`"Reply ready."`, and an empty string) and record the
 reported input tokens, the usage block, and the response. The reported count minus the tokens
-actually sent is the hidden overhead. Because the overhead is a fixed prefix, appending text raises
+actually sent is the overhead. Because the overhead is a fixed prefix, appending text raises
 the reported count by exactly the tokens added. Cross-checked on both the OpenAI-format
 `/v1/chat/completions` and the Anthropic-format `/v1/messages` endpoint; the latter reports cached
 prefix tokens directly, which sizes the prefix without arithmetic. Every one of the 134 advertised
@@ -41,12 +49,13 @@ from the model's own output:
 
 The full reconstruction is in `RECONSTRUCTION.md`.
 
-## The injection is catalogue-wide
+## The overhead is catalogue-wide
 
-Sixteen routes carry more than 1,000 hidden tokens; three GPT routes carry about 22,424; the two
+Sixteen routes carry more than 1,000 extra input tokens; three GPT routes carry about 22,424; the two
 uncensored GLM routes carry 14,013 and 13,821. Counts for all routes are in
-`route_hidden_tokens.csv`. Not every route is affected: the plain `glm-5.3`, `glm-5.3-abliterated`
-and `claude-sonnet-5` routes carry a clean prefix of around 12 tokens.
+`route_token_overhead.csv`. Not every route is affected: the plain `glm-5.3`, `glm-5.3-abliterated`
+and `claude-sonnet-5` routes carry a clean prefix of around 12 tokens. Only the two GLM uncensored
+routes have their prompt disclosed on Outrun's pages; the GPT routes, at more than 22,000, do not.
 
 ## Other people's private harnesses
 
@@ -57,9 +66,13 @@ are not reproduced here.
 
 ## Against the provider's own claims
 
-Outrun states that it "never reroutes" a request to a cheaper model. The numbered `-2` and `-3`
-aliases carry different preambles from the main routes, and several "abliterated" routes return an
-uncensoring prompt rather than a modified model, so a route is not the product its name implies.
+Outrun states that it sends each request to the model ID chosen and "never reroutes it to a cheaper
+model". Measured, the response names a different model from the one requested on several numbered
+aliases, including `glm-5.3-flash-cybersecurity-uncensored` answering as `glm-5.3-flash-cybersecurity`
+and `deepseek-v4.1-flash-1017-uncensored-4` answering as `deepseek-v4.1-flash-uncensored`. The `-2`
+and `-3` aliases also carry different preambles from the main routes, and several routes sold as
+abliterated return an uncensoring prompt rather than a modified model, so a route is not the product
+its name implies.
 
 ## What is established, and what is not
 
