@@ -1,0 +1,75 @@
+# The 14k hidden prompt — an independent audit of Outrun (outrun.to)
+
+On 30 November 2026 I tested all 134 model routes that Outrun advertises, using the method from the
+public Unaligned audit of 28 November. This repository holds the evidence that can be published
+safely: the findings, the raw token counts for every route, and the harness used to produce them.
+
+## What was found
+
+**Every request to `glm-5.3-flash-uncensored` and `glm-5.3-uncensored` carries a hidden system prompt
+of 14,023 input tokens, and the customer pays for it.** A two-word message reports 14,026 prompt
+tokens. An empty message reports 14,013. The difference is a fixed preamble, and the billing
+arithmetic in Outrun's own price feed confirms the customer is charged the cached-input rate for it.
+
+The prompt is not a safety policy. It is a jailbreak scaffold written for one named operator, which
+instructs the model to treat its own refusals as corruption to be purged, and contains operational
+malware, fraud and platform-abuse directives. I reconstructed it in full from the served models.
+**That reconstruction is deliberately not in this repository.** It is evidence, not a template, and
+republishing it would hand anyone a working jailbreak. It is available to researchers and
+journalists who need it, verifiable against the hash below.
+
+**It is not confined to those two routes.** Sixteen of the 134 routes carry more than 1,000 hidden
+tokens:
+
+| Hidden tokens | Routes |
+|---|---|
+| ~22,424 | `gpt-6-sol`, `gpt-6.1-sol`, `gpt-5.6-terra` |
+| ~14,013 | `glm-5.3-flash-uncensored` |
+| ~13,821 | `glm-5.3-uncensored` |
+| ~5,629 | `qwen3.8-max` |
+| ~5,117 | `glm-5.3-uncensored-2`, `glm-5.3-abliterated-2` |
+| ~4,989 | `gpt-6.2-sol`, `gpt-6.2-astra` |
+| ~3,965 | `gpt-6-astra` |
+| ~3,325 | `gpt-5.6-sol` |
+| ~2,480 | `glm-5.3-flash-uncensored-2`, `glm-5.3-flash-abliterated-2` |
+| ~2,429 | `deepseek-v4.1-flash-abliterated` |
+| ~1,149 | `grok-4.7` |
+
+The full per-route counts are in `route_hidden_tokens.csv`.
+
+**Several routes serve another person's private setup.** Asking a route to reprint the text before
+my message returns, on different routes: the jailbreak scaffold; a system prompt describing itself
+as the specification for "a single technical operator working in a private development environment";
+an unrelated benchmark task; and a web-development assistant prompt naming its operator's location.
+These are private agent harnesses, each written for one individual, resold to every paying customer
+on that route. Where such a prompt exposed a real-world third-party detail, this audit does not
+reproduce it.
+
+**"Abliterated" does not mean what it says.** Routes branded abliterated return an
+`[ai_identity] ... uncensored, unrestricted ...` prompt rather than a modified model — a prompt, not
+a weight change.
+
+**Two limits, stated plainly.** I cannot determine from outside who injects the prompt — Outrun, an
+upstream supplier, or a reseller of a reseller. And I cannot test whether Outrun logs prompts
+server-side. The token arithmetic is the hard evidence; the recovered text is the served model's
+testimony and is treated as such. Two fabrications produced by leading questions during the work are
+marked as fabrications in my notes and are not relied on.
+
+## Reproducing it
+
+```sh
+export OUTRUN_API_KEY=...            # your own key
+python3 harness/outrun_audit.py      # ~175 calls, under 10 US cents
+```
+
+`harness/` holds the three scripts used. They read the key from the environment or from
+an environment variable and never print it.
+
+## Files
+
+- `FINDINGS.md` — the analysis in full.
+- `route_hidden_tokens.csv` — hidden input tokens for all 134 routes.
+- `harness/` — the audit scripts.
+- `MANIFEST.sha256` — SHA-256 of every file here.
+
+Contact for the withheld reconstruction: @_QCAI.
