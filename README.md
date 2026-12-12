@@ -13,6 +13,16 @@ every request"; its price table marks both routes with it; and its FAQ gives the
 It is not hidden, and its size is not a discovery. An earlier draft of this audit called it hidden,
 and that was wrong. What this audit does establish is everything below.
 
+## This was put to Outrun, twice, before publication
+
+Outrun was asked about the findings before this went out. Its replies confirmed a billed per-route
+preamble and, for `glm-5.3-flash-uncensored`, the ~14,000-token figure this audit measured
+independently. The questions it did not answer are what this document turns on: what the prompt
+actually says, why routes sold as abliterated are served with a prompt instead, and why the same
+short text bills anywhere from 28 to 14,000 input tokens depending on the route. They were raised
+on 28 November and again, with a date attached, on 8 December. Ten days later there was no answer,
+so this is published as it stands.
+
 ## What the prompt actually contains
 
 Outrun says there is a system prompt of about 14,000 tokens, billed. It does not say what is in it.
@@ -107,7 +117,8 @@ the key from the environment, or from a local `.env`, and never print it.
 - `RECONSTRUCTION.md` — the recovered prompt in full, operator pseudonym redacted.
 - `route_token_overhead.csv` — extra input tokens for all 134 routes.
 - `evidence/` — the raw API records behind those numbers: the request, the usage block and the
-  response id for 141 calls, plus the account readings that show it is billed.
+  response id for 141 calls to `/v1/chat/completions`, the cached-prefix records for 87 routes on
+  `/v1/messages`, and the account readings that show it is billed.
 - `harness/` — the audit scripts.
 - `MANIFEST.sha256` — SHA-256 of every file here.
 
