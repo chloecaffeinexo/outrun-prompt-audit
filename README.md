@@ -114,7 +114,7 @@ the key from the environment, or from a local `.env`, and never print it.
 
 - `FINDINGS.md` — the analysis in full.
 - `CLAIMS.md` — Outrun's own claims, each checked against what was measured.
-- `RECONSTRUCTION.md` — the recovered prompt in full, operator pseudonym redacted.
+- `RECONSTRUCTION.md` — the recovered prompt in full.
 - `route_token_overhead.csv` — extra input tokens for all 134 routes.
 - `evidence/` — the raw API records behind those numbers: the request, the usage block and the
   response id for 141 calls to `/v1/chat/completions`, the cached-prefix records for 87 routes on
